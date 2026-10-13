@@ -10,7 +10,7 @@ export default function DailyInformations({ onClose }) {
     useEffect(() => {
         const fetchInformations = async () => {
             try {
-                const url = "http://10.10.70.105:8000/infos"
+                const url = "http://10.10.70.105:8001/infos"
                 const res = await fetch(url)
                 const data = await res.json()
                 if (data.status === "success") {

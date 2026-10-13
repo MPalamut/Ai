@@ -25,7 +25,7 @@ export default function DefaultDashboard() {
 
     useEffect(() => {
         const fetchname = async () => {
-            const url = `http://10.10.70.105:8000/defaultinfos?username=${username}`
+            const url = `http://localhost:8001/defaultinfos?username=${username}`
             const res = await fetch(url, {
                 headers: { "Content-Type": "application/json" },
             })
@@ -43,7 +43,7 @@ export default function DefaultDashboard() {
     const handleClick = async () => {
         if (newPassword == confirmPassword) {
             try {
-                const response = await fetch("http://10.10.70.105:8000/changepassword", {
+                const response = await fetch("http://localhost:8001/changepassword", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
@@ -67,7 +67,7 @@ export default function DefaultDashboard() {
             reportText: reportText.trim()
         }
         try {
-            const url = "http://10.10.70.105:8000/report"
+            const url = "http://localhost:8001/report"
             const res = await fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -102,7 +102,7 @@ export default function DefaultDashboard() {
                 file: newDocument
             }
 
-            const url = "http://10.10.70.105:8000/newDocument"
+            const url = "http://localhost:8001/newDocument"
             const res = await fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -151,7 +151,6 @@ export default function DefaultDashboard() {
                             <caption>Meine Reports</caption>
                             <thead>
                                 <tr>
-                                    <th>Name</th>
                                     <th>Report</th>
                                     <th>Status</th>
                                     <th>Datum</th>
@@ -160,7 +159,6 @@ export default function DefaultDashboard() {
                             <tbody>
                                 {reports.map((report, index) => (
                                     <tr key={index}>
-                                        <td>{report[5]}</td>
                                         <td>{report[1]}</td>
                                         <td>{report[2]}</td>
                                         <td>{new Date(report[3]).toLocaleDateString("de-DE")}</td>

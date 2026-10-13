@@ -9,7 +9,7 @@ export default function Home() {
     useEffect(() => {
         const getHome = async () => {
             try {
-                await fetch('http://10.10.70.105:8000/');
+                await fetch('http://localhost:8001/');
             } catch (error) {
                 console.error('Fehler beim Aufruf der API:', error);
             }

@@ -35,7 +35,7 @@ export default function AdminDashboard() {
     useEffect(() => {
         async function adminInfos() {
             try {
-                const response = await fetch(`http://10.10.70.105:8000/admininfos`);
+                const response = await fetch(`http://localhost:8001/admininfos`);
                 const data = await response.json();
                 setUsers(data.users);
                 setUserCount(data.usercount);
@@ -60,7 +60,7 @@ export default function AdminDashboard() {
     const handleClick = async () => {
         if (newPassword == confirmPassword) {
             try {
-                const response = await fetch("http://10.10.70.105:8000/changepassword", {
+                const response = await fetch("http://localhost:8001/changepassword", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
@@ -81,7 +81,7 @@ export default function AdminDashboard() {
 
     const newUser = async () => {
         try {
-            const response = await fetch("http://10.10.70.105:8000/newuser", {
+            const response = await fetch("http://localhost:8001/newuser", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -99,7 +99,7 @@ export default function AdminDashboard() {
 
     const removeUser = async () => {
         try {
-            const response = await fetch("http://10.10.70.105:8000/removeuser", {
+            const response = await fetch("http://localhost:8001/removeuser", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ removeuserid: removeuserid })
@@ -114,7 +114,7 @@ export default function AdminDashboard() {
 
     const editreport = async () => {
         try {
-            const response = await fetch("http://10.10.70.105:8000/editreport", {
+            const response = await fetch("http://localhost:8001/editreport", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ editreportid: editreportid })
@@ -145,7 +145,7 @@ export default function AdminDashboard() {
                 file: newDocument
             }
 
-            const url = "http://10.10.70.105:8000/newDocument"
+            const url = "http://localhost:8001/newDocument"
             const res = await fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

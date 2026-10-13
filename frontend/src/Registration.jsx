@@ -29,7 +29,7 @@ export default function Registration({ onClose }) {
                 return;
             }
             try {
-                const response = await fetch(`http://10.10.70.105:8000/register`, {
+                const response = await fetch(`http://localhost:8001/register`, {
                     method: "POST",
                     headers: {"Content-Type": "application/json",},
                     body: JSON.stringify(payload),
@@ -50,7 +50,7 @@ export default function Registration({ onClose }) {
 
         else {
             try {
-                const response = await fetch(`http://10.10.70.105:8000/login`, {
+                const response = await fetch(`http://localhost:8001/login`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

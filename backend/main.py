@@ -5,9 +5,9 @@ from pypdf import PdfReader
 import base64
 import io
 from docx import Document
-from backend.database import init_db
+from database import init_db
 import sqlite3
-from backend.database import DB_PATH
+from database import DB_PATH
 import hashlib
 from datetime import datetime
 
@@ -15,7 +15,7 @@ app = FastAPI()
 init_db()
 
 def init():
-   url = "http://10.10.70.105:1234/api/v1/models/load"
+   url = "http://localhost:1234/api/v1/models/load"
    payload = {"model": "google/gemma-4-e4b"}
    try:
          response = requests.post(url, json=payload)
@@ -27,8 +27,7 @@ init()
 
 origins = [
     "http://localhost",
-    "http://localhost:5173",
-    "http://10.10.70.105:5173"
+    "http://localhost:5173"
 ]
 
 app.add_middleware(
@@ -62,14 +61,14 @@ async def read_root(request: Request):
 
 @app.get("/models")
 def models():
-    url = "http://10.10.70.105:1234/v1/models"
+    url = "http://localhost:1234/v1/models"
     response = requests.get(url)
     return response.json()
 
 @app.post("/responses")
 async def responses(request: Request, data: dict):
     ip = request.client.host
-    url = "http://10.10.70.105:1234/v1/responses"
+    url = "http://localhost:1234/v1/responses"
     headers = {"Content-Type": "application/json"}
     selected_model = data.get("selectedModel")
     input_text = data.get("input")

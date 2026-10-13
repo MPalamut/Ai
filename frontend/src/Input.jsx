@@ -34,7 +34,7 @@ export default function Input() {
 
             if (imageBase64) { requestData.image = imageBase64; }
 
-            const url = "http://10.10.70.105:8000/responses"
+            const url = "http://localhost:8001/responses"
             const res = await fetch(url, {
                 method: "POST",
                 headers: {
