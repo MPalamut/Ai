@@ -40,9 +40,9 @@ export default function DailyInformations({ onClose }) {
             <div className={styles.menu} ref={menuRef} >
                 <div className={styles.info}>
                     <span>Heutige Statistik</span><br />
-                    <div><span>Prompts</span> <span>2</span></div>
-                    <div ><span>Tokenverbrauch</span> <span>556</span></div>
-                    <div ><span>Einzigartige Besucher</span> <span>1</span></div>
+                    <div><span>Prompts</span> <span>{promptsDaily}</span></div>
+                    <div ><span>Tokenverbrauch</span> <span>{tokensDaily}</span></div>
+                    <div ><span>Einzigartige Besucher</span> <span>{visits}</span></div>
             </div>
            </div>
         </>
